@@ -57,6 +57,7 @@ async function loadFromCsv(url) {
       issue_date: cols[idx("issue date")] || "",
       status: cols[idx("status")] || "Verified",
       pdf_url: cols[idx("pdf")] || "",
+      teacher: idx("teacher") >= 0 ? cols[idx("teacher")] || "" : "",
     };
   });
 }
@@ -103,6 +104,11 @@ function renderCertificate(record) {
   document.getElementById("res-course").textContent = record.course || "Arabic Grammar Course";
   document.getElementById("res-grade").textContent = record.grade || "—";
   document.getElementById("res-date").textContent = record.issue_date || "—";
+  const sigEl = document.getElementById("res-signatories");
+  if (sigEl) {
+    const teacherPart = record.teacher ? `, & ${record.teacher} (Teacher)` : "";
+    sigEl.textContent = `Mohd Anas Azad (Founder), Gulnaz Fatima (Co-Founder)${teacherPart}`;
+  }
 
   const levelEl = document.getElementById("res-level");
   const levelRaw = String(record.level || "Basic").trim();

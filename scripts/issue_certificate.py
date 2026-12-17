@@ -120,12 +120,14 @@ def render_certificate_pdf(
     level: str,
     course: str,
     grade: str,
+    teacher: str,
     issue_date: str,
     verify_url: str,
     output_pdf: Path,
 ) -> None:
     style = LEVEL_STYLES[level]
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    grade_short = grade.split()[0] if grade else "A"
     replacements = {
         "{{SERIAL}}": html.escape(serial),
         "{{STUDENT_NAME}}": html.escape(name),
@@ -133,6 +135,8 @@ def render_certificate_pdf(
         "{{LEVEL_LABEL}}": html.escape(style["label"]),
         "{{LEVEL_BADGE}}": html.escape(style["badge"]),
         "{{GRADE_DISPLAY}}": html.escape(f"Grade Achieved: {grade}"),
+        "{{GRADE_SHORT}}": html.escape(grade_short),
+        "{{TEACHER_NAME}}": html.escape(teacher),
         "{{ISSUE_DATE}}": html.escape(issue_date),
         "{{VERIFY_URL}}": html.escape(verify_url),
         "{{PRIMARY_COLOR}}": style["primary"],
@@ -191,6 +195,7 @@ def append_to_google_sheet(record: dict, marks: float | None) -> None:
         record["status"],
         record["verify_url"],
         record["pdf_public_url"],
+        record["teacher"],
     ]
     escaped = [val.replace(",", r"\,") for val in row]
     subprocess.run(
@@ -206,6 +211,7 @@ def main() -> None:
     parser.add_argument("--course", default="Arabic Grammar Course", help="Course title")
     parser.add_argument("--marks", type=float, default=None, help="Numeric marks (0-100)")
     parser.add_argument("--grade", default=None, help="Explicit grade string (overrides marks scale)")
+    parser.add_argument("--teacher", default="Mufti Ikrama Qasmi", help="Teacher signatory name")
     parser.add_argument("--date", default=dt.date.today().isoformat(), help="Issue date YYYY-MM-DD")
     parser.add_argument("--serial", default=None, help="Optional custom serial number")
     parser.add_argument(
@@ -219,6 +225,7 @@ def main() -> None:
 
     level = normalize_level(args.level)
     grade = resolve_grade(args.marks, args.grade)
+    teacher = args.teacher.strip()
     serial = (args.serial or generate_serial(level, args.date)).strip().upper()
     base = args.base_url.rstrip("/") + "/"
     verify_url = f"{base}?id={serial}"
@@ -231,6 +238,7 @@ def main() -> None:
         level=level,
         course=args.course.strip(),
         grade=grade,
+        teacher=teacher,
         issue_date=args.date,
         verify_url=verify_url,
         output_pdf=pdf_path,
@@ -242,6 +250,7 @@ def main() -> None:
         "level": level,
         "course": args.course.strip(),
         "grade": grade,
+        "teacher": teacher,
         "issue_date": args.date,
         "status": "Verified",
         "pdf_url": pdf_rel,
