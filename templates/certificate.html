@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arabic 360 Certificate — {{SERIAL}}</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 297mm;
+      height: 210mm;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #fcfaf4;
+      color: #15251c;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet {
+      position: relative;
+      width: 297mm;
+      height: 210mm;
+      padding: 10mm;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(200, 155, 60, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(6, 78, 41, 0.08), transparent 36%),
+        #fcfaf4;
+      overflow: hidden;
+    }
+    .outer-frame {
+      width: 100%;
+      height: 100%;
+      border: 3.5px solid {{PRIMARY_COLOR}};
+      padding: 3.5mm;
+      position: relative;
+      background: #fffefb;
+    }
+    .inner-frame {
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid {{ACCENT_COLOR}};
+      padding: 10mm 14mm 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .corner {
+      position: absolute;
+      width: 16mm;
+      height: 16mm;
+      border-color: {{ACCENT_COLOR}};
+      border-style: solid;
+    }
+    .corner.tl { top: 2.5mm; left: 2.5mm; border-width: 2.5px 0 0 2.5px; }
+    .corner.tr { top: 2.5mm; right: 2.5mm; border-width: 2.5px 2.5px 0 0; }
+    .corner.bl { bottom: 2.5mm; left: 2.5mm; border-width: 0 0 2.5px 2.5px; }
+    .corner.br { bottom: 2.5mm; right: 2.5mm; border-width: 0 2.5px 2.5px 0; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 4.5mm;
+    }
+    .logo-wrap {
+      width: 21mm;
+      height: 21mm;
+      border-radius: 50%;
+      padding: 1mm;
+      background: linear-gradient(135deg, #d4af37, #8b6516);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .org-name {
+      font-size: 15pt;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: {{PRIMARY_COLOR}};
+    }
+    .org-tag {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 8.5pt;
+      color: #55655c;
+      letter-spacing: 0.8px;
+      margin-top: 1mm;
+    }
+    .level-badge {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 2.2mm 5.5mm;
+      border-radius: 999px;
+      background: {{BADGE_BG}};
+      color: {{BADGE_TEXT}};
+      border: 1.5px solid {{ACCENT_COLOR}};
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      text-align: center;
+      margin-top: 1mm;
+    }
+    .title {
+      font-size: 29pt;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      color: {{PRIMARY_COLOR}};
+      text-transform: uppercase;
+    }
+    .subtitle-line {
+      width: 72mm;
+      height: 1.5px;
+      margin: 2.5mm auto 4mm;
+      background: linear-gradient(90deg, transparent, {{ACCENT_COLOR}}, transparent);
+    }
+    .presented {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11pt;
+      color: #4f5e56;
+      letter-spacing: 0.6px;
+    }
+    .student-name {
+      font-size: 31pt;
+      font-weight: 700;
+      font-style: italic;
+      color: #8f6817;
+      margin: 3.5mm auto 2.5mm;
+      padding-bottom: 2mm;
+      border-bottom: 1.5px solid #c9b57d;
+      display: inline-block;
+      min-width: 145mm;
+    }
+    .course-copy {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12pt;
+      color: #203127;
+      line-height: 1.6;
+      max-width: 215mm;
+      margin: 2mm auto 0;
+    }
+    .course-copy strong {
+      color: {{PRIMARY_COLOR}};
+    }
+    .grade-pill {
+      display: inline-block;
+      margin-top: 3.5mm;
+      padding: 1.8mm 5.5mm;
+      border-radius: 6px;
+      background: #f5efe0;
+      border: 1px solid #d5ba76;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #7c570d;
+      letter-spacing: 0.4px;
+    }
+
+    .bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8mm;
+      margin-top: 2mm;
+    }
+    .sig-block {
+      width: 68mm;
+      text-align: center;
+    }
+    .sig-line {
+      border-top: 1.2px solid #596960;
+      padding-top: 2mm;
+    }
+    .sig-name {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #16251c;
+    }
+    .sig-role {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 8.5pt;
+      color: #55655c;
+      margin-top: 0.5mm;
+    }
+
+    .qr-block {
+      display: flex;
+      align-items: center;
+      gap: 3.5mm;
+      padding: 2.2mm 3.5mm;
+      border: 1px solid #cfd8d2;
+      border-radius: 3mm;
+      background: #ffffff;
+    }
+    .qr-svg {
+      width: 22mm;
+      height: 22mm;
+      flex-shrink: 0;
+    }
+    .qr-svg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .qr-meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      text-align: left;
+      font-size: 7.6pt;
+      color: #3f4f46;
+      line-height: 1.45;
+    }
+    .qr-meta .serial {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: {{PRIMARY_COLOR}};
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 7.8pt;
+      color: #5a6a61;
+      border-top: 1px solid #e6e3d8;
+      padding-top: 2mm;
+      margin-top: 2mm;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="outer-frame">
+      <div class="inner-frame">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+
+        <div class="top-bar">
+          <div class="brand-lockup">
+            <div class="logo-wrap">
+              <img src="{{LOGO_URI}}" alt="Arabic 360 Logo" />
+            </div>
+            <div>
+              <div class="org-name">ARABIC 360</div>
+              <div class="org-tag">Registered Institution · UDYAM-UP-32-0124431</div>
+            </div>
+          </div>
+          <div class="level-badge">{{LEVEL_BADGE}}</div>
+        </div>
+
+        <div class="hero">
+          <div class="title">Certificate of Completion</div>
+          <div class="subtitle-line"></div>
+          <div class="presented">This certificate is proudly presented to</div>
+          <div class="student-name">{{STUDENT_NAME}}</div>
+          <p class="course-copy">
+            for the successful completion of the <strong>{{COURSE_NAME}}</strong>
+            (<strong>{{LEVEL_LABEL}}</strong>) conducted by <strong>Arabic 360</strong>.
+          </p>
+          <div class="grade-pill">{{GRADE_DISPLAY}}</div>
+        </div>
+
+        <div class="bottom-row">
+          <div class="sig-block">
+            <div class="sig-line">
+              <div class="sig-name">Mufti Ikrama Qasmi</div>
+              <div class="sig-role">Teacher, Arabic 360</div>
+            </div>
+          </div>
+
+          <div class="qr-block">
+            <div class="qr-svg">{{QR_SVG}}</div>
+            <div class="qr-meta">
+              <div><strong>SCAN TO VERIFY</strong></div>
+              <div class="serial">{{SERIAL}}</div>
+              <div>Issued: {{ISSUE_DATE}}</div>
+            </div>
+          </div>
+
+          <div class="sig-block">
+            <div class="sig-line">
+              <div class="sig-name">Mohd Anas Azad</div>
+              <div class="sig-role">Founder, Arabic 360</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-meta">
+          <span>Reg. No: UDYAM-UP-32-0124431</span>
+          <span>Verify online: {{VERIFY_URL}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

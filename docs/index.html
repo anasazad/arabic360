@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arabic 360 — Official Certificate Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/arabic360-logo.jpg" alt="Arabic 360 Logo" class="brand-logo" />
+        <div>
+          <h1 class="brand-title">ARABIC 360</h1>
+          <p class="brand-subtitle">Official Certificate Verification Portal</p>
+        </div>
+      </div>
+      <div class="reg-badge" title="MSME Udyam Registration">
+        <span class="dot"></span>
+        <span>UDYAM-UP-32-0124431</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="verify-card">
+      <div class="card-header">
+        <h2>Verify a Certificate</h2>
+        <p>Enter the certificate serial number printed above the QR code, or scan the QR code on the certificate to verify authenticity and download the official copy.</p>
+      </div>
+
+      <form id="verify-form" class="search-form" autocomplete="off">
+        <label for="serial-input" class="sr-only">Certificate Serial Number</label>
+        <input
+          type="text"
+          id="serial-input"
+          name="id"
+          placeholder="e.g. A360-ADV-2026-4K9M"
+          required
+        />
+        <button type="submit" class="btn-primary">Verify Certificate</button>
+      </form>
+
+      <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+      <div id="result-card" class="result-card hidden">
+        <div class="verified-ribbon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          <span id="result-status-text">AUTHENTIC &amp; VERIFIED</span>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-field full">
+            <span class="field-label">Recipient Name</span>
+            <span id="res-name" class="field-value name-value">—</span>
+          </div>
+          <div class="result-field">
+            <span class="field-label">Serial Number</span>
+            <span id="res-serial" class="field-value mono">—</span>
+          </div>
+          <div class="result-field">
+            <span class="field-label">Course Level</span>
+            <span id="res-level" class="level-pill">—</span>
+          </div>
+          <div class="result-field">
+            <span class="field-label">Course</span>
+            <span id="res-course" class="field-value">—</span>
+          </div>
+          <div class="result-field">
+            <span class="field-label">Grade</span>
+            <span id="res-grade" class="field-value grade-value">—</span>
+          </div>
+          <div class="result-field">
+            <span class="field-label">Issue Date</span>
+            <span id="res-date" class="field-value">—</span>
+          </div>
+          <div class="result-field">
+            <span class="field-label">Authorized By</span>
+            <span class="field-value">Mohd Anas Azad (Founder) &amp; Mufti Ikrama Qasmi (Teacher)</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <a id="download-btn" href="#" download class="btn-gold hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="7 10 12 15 17 10" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="12" y1="15" x2="12" y2="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Download Official Certificate (PDF)
+          </a>
+          <button type="button" id="copy-link-btn" class="btn-secondary">Copy Verification Link</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-box">
+        <h3>Three Certified Levels</h3>
+        <p>Arabic 360 awards verified credentials across <strong>Basic</strong>, <strong>Intermediate</strong>, and <strong>Advanced</strong> Arabic Grammar courses based on evaluated marks and grades.</p>
+      </div>
+      <div class="info-box">
+        <h3>Tamper-Proof Verification</h3>
+        <p>Every genuine certificate carries a unique serial ID and QR code matching this official registry. No private student contact details are stored publicly.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Arabic 360 · Reg. No. UDYAM-UP-32-0124431 · Official Verification Registry</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
