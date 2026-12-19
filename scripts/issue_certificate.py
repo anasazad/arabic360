@@ -26,6 +26,7 @@ CERTS_DIR = DOCS_DIR / "certificates"
 REGISTRY_JSON = DOCS_DIR / "data" / "certificates.json"
 TEMPLATE_PATH = PROJECT_ROOT / "templates" / "certificate.html"
 LOGO_PATH = DOCS_DIR / "assets" / "arabic360-logo.jpg"
+CALLIGRAPHY_PATH = DOCS_DIR / "assets" / "arabic360-calligraphy.png"
 
 SPREADSHEET_ID = "1tvYg2t_dlcNDfvmxr69M45yqlFuKnUG7ZIE5jB0-8pM"
 CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -35,6 +36,7 @@ LEVEL_STYLES = {
         "code": "BAS",
         "label": "Basic Level",
         "badge": "Level I · Basic",
+        "competency": "This certificate testifies that the student can form nominal sentences and understand simple nominal sentences.",
         "primary": "#0b5c34",
         "accent": "#4d8b6b",
         "badge_bg": "#e7f4ec",
@@ -44,6 +46,7 @@ LEVEL_STYLES = {
         "code": "INT",
         "label": "Intermediate Level",
         "badge": "Level II · Intermediate",
+        "competency": "This certificate testifies that the student can construct and comprehend intermediate Arabic nominal and verbal sentences with grammatical accuracy.",
         "primary": "#074a28",
         "accent": "#b8861d",
         "badge_bg": "#fef5e0",
@@ -53,6 +56,7 @@ LEVEL_STYLES = {
         "code": "ADV",
         "label": "Advanced Level",
         "badge": "Level III · Advanced",
+        "competency": "This certificate testifies that the student can analyze and compose advanced Arabic grammatical structures and complex expressions.",
         "primary": "#04381d",
         "accent": "#c89b3c",
         "badge_bg": "#04381d",
@@ -120,6 +124,12 @@ ANAS_SIGNATURE_SVG = """<svg viewBox="0 0 165 135" xmlns="http://www.w3.org/2000
 </svg>"""
 
 
+def calligraphy_data_uri() -> str:
+    raw = CALLIGRAPHY_PATH.read_bytes()
+    b64 = base64.b64encode(raw).decode("ascii")
+    return f"data:image/png;base64,{b64}"
+
+
 def teacher_signature_html(teacher: str) -> str:
     if teacher.strip().lower() in {"mohd anas azad", "mohammad anas azad"}:
         return ANAS_SIGNATURE_SVG
@@ -134,6 +144,7 @@ def render_certificate_pdf(
     course: str,
     grade: str,
     teacher: str,
+    statement: str | None = None,
     issue_date: str,
     verify_url: str,
     output_pdf: Path,
@@ -141,12 +152,14 @@ def render_certificate_pdf(
     style = LEVEL_STYLES[level]
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     grade_short = grade.split()[0] if grade else "A"
+    competency = (statement or style["competency"]).strip()
     replacements = {
         "{{SERIAL}}": html.escape(serial),
         "{{STUDENT_NAME}}": html.escape(name),
         "{{COURSE_NAME}}": html.escape(course),
         "{{LEVEL_LABEL}}": html.escape(style["label"]),
         "{{LEVEL_BADGE}}": html.escape(style["badge"]),
+        "{{COMPETENCY_STATEMENT}}": html.escape(competency),
         "{{GRADE_DISPLAY}}": html.escape(f"Grade Achieved: {grade}"),
         "{{GRADE_SHORT}}": html.escape(grade_short),
         "{{TEACHER_NAME}}": html.escape(teacher),
@@ -159,6 +172,7 @@ def render_certificate_pdf(
         "{{BADGE_BG}}": style["badge_bg"],
         "{{BADGE_TEXT}}": style["badge_text"],
         "{{LOGO_URI}}": logo_data_uri(),
+        "{{CALLIGRAPHY_URI}}": calligraphy_data_uri(),
         "{{QR_SVG}}": make_qr_svg(verify_url),
     }
     rendered_html = template
@@ -227,6 +241,7 @@ def main() -> None:
     parser.add_argument("--marks", type=float, default=None, help="Numeric marks (0-100)")
     parser.add_argument("--grade", default=None, help="Explicit grade string (overrides marks scale)")
     parser.add_argument("--teacher", default="Mohd Anas Azad", help="Teacher signatory name")
+    parser.add_argument("--statement", default=None, help="Optional custom competency statement")
     parser.add_argument("--date", default=dt.date.today().isoformat(), help="Issue date YYYY-MM-DD")
     parser.add_argument("--serial", default=None, help="Optional custom serial number")
     parser.add_argument(
@@ -254,6 +269,7 @@ def main() -> None:
         course=args.course.strip(),
         grade=grade,
         teacher=teacher,
+        statement=args.statement,
         issue_date=args.date,
         verify_url=verify_url,
         output_pdf=pdf_path,

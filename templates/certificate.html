@@ -65,7 +65,7 @@
       background: #ffffff;
     }
 
-    /* Left emerald faceted panel with Arabic 360 emblem */
+    /* Left emerald faceted panel with oversized cropped calligraphy watermark */
     .left-panel {
       position: relative;
       width: 72mm;
@@ -73,52 +73,44 @@
       background: linear-gradient(180deg, #004d25 0%, #005d2c 55%, #003e1d 100%);
       overflow: hidden;
       flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10mm 5mm 7mm;
     }
     .facets {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: 0.22;
+      opacity: 0.24;
       pointer-events: none;
     }
-    .left-emblem-wrap {
-      position: relative;
+    .left-calligraphy {
+      position: absolute;
+      top: 50%;
+      left: 4mm;
+      width: 118mm;
+      height: 118mm;
+      transform: translateY(-50%);
+      object-fit: contain;
+      opacity: 0.62;
+      pointer-events: none;
       z-index: 2;
-      width: 56mm;
-      height: 56mm;
-      margin-top: 14mm;
-      border-radius: 50%;
-      padding: 1.4mm;
-      background: linear-gradient(135deg, #e7c666, #9c721a);
-      box-shadow: 0 4mm 10mm rgba(0, 0, 0, 0.32);
-    }
-    .left-emblem-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
     }
     .left-level-tag {
-      position: relative;
-      z-index: 2;
+      position: absolute;
+      left: 50%;
+      bottom: 7mm;
+      transform: translateX(-50%);
+      z-index: 3;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 8.5pt;
+      font-size: 8.2pt;
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: #f6e09b;
       border: 1px solid rgba(231, 198, 102, 0.55);
-      background: rgba(0, 0, 0, 0.22);
-      padding: 2mm 4.5mm;
+      background: rgba(0, 35, 16, 0.45);
+      padding: 1.8mm 4.5mm;
       border-radius: 999px;
-      text-align: center;
+      white-space: nowrap;
     }
 
     /* Bookmark ribbon & medal rosette at top-right */
@@ -137,14 +129,14 @@
     .main-panel {
       position: relative;
       flex: 1;
-      padding: 12mm 13mm 7mm 14mm;
+      padding: 11mm 13mm 6.5mm 14mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
     .heading {
-      font-size: 27.5pt;
+      font-size: 27pt;
       font-weight: 400;
       letter-spacing: 2px;
       line-height: 1.15;
@@ -154,45 +146,54 @@
     }
 
     .recipient-block {
-      margin-top: 2mm;
+      margin-top: 1mm;
     }
     .presented {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 10.2pt;
+      font-size: 10pt;
       color: #3f4a43;
-      margin-bottom: 2.5mm;
+      margin-bottom: 2mm;
     }
     .student-name {
       font-family: "Snell Roundhand", "Brush Script MT", Georgia, serif;
-      font-size: 32pt;
+      font-size: 31pt;
       font-style: italic;
       font-weight: 700;
       color: #c2982a;
-      padding-bottom: 2mm;
+      padding-bottom: 1.8mm;
       border-bottom: 1.4px solid #7f8a83;
       width: 100%;
     }
     .course-copy {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 11.8pt;
+      font-size: 11.5pt;
       font-weight: 700;
       color: #0b6b38;
-      line-height: 1.48;
-      margin-top: 4.5mm;
-      max-width: 158mm;
+      line-height: 1.42;
+      margin-top: 4mm;
+      max-width: 162mm;
+    }
+    .competency-line {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 9.6pt;
+      font-style: italic;
+      color: #36453c;
+      line-height: 1.42;
+      margin-top: 2mm;
+      max-width: 165mm;
     }
     .grade-row {
-      margin-top: 3mm;
+      margin-top: 2.8mm;
       display: inline-flex;
       align-items: center;
       gap: 2.5mm;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 9.8pt;
+      font-size: 9.6pt;
       font-weight: 700;
       color: #7d570c;
       background: #fbf3df;
       border: 1px solid #d7b767;
-      padding: 1.4mm 4.5mm;
+      padding: 1.3mm 4.5mm;
       border-radius: 999px;
     }
 
@@ -202,7 +203,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 6mm;
-      margin-top: 4mm;
+      margin-top: 3mm;
     }
     .signatures-grid {
       flex: 1;
@@ -283,13 +284,18 @@
       position: absolute;
       left: 7.5mm;
       right: 7.5mm;
-      bottom: 2.4mm;
+      bottom: 2.3mm;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 8.5pt;
       color: #1c2821;
+    }
+    .udyam-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 2mm;
     }
     .udyam {
       font-family: Georgia, serif;
@@ -313,12 +319,9 @@
         <!-- Ribbon & Rosette Medal matching user's original template -->
         <div class="ribbon-medal">
           <svg width="86" height="145" viewBox="0 0 86 145" fill="none">
-            <!-- Top emerald bookmark ribbon -->
             <path d="M18 0H68V52L43 40L18 52V0Z" fill="#006633"/>
-            <!-- Medal ribbons -->
             <path d="M29 94L18 140L32 132L40 142L42 96Z" fill="#064D28"/>
             <path d="M57 94L68 140L54 132L46 142L44 96Z" fill="#006633"/>
-            <!-- Outer serrated emerald seal -->
             <circle cx="43" cy="80" r="24" fill="#00592B" stroke="#C9A23F" stroke-width="3"/>
             <circle cx="43" cy="80" r="18" fill="url(#goldSeal)"/>
             <defs>
@@ -331,7 +334,7 @@
           </svg>
         </div>
 
-        <!-- Left Emerald Panel -->
+        <!-- Left Emerald Panel with full-area background-removed calligraphy -->
         <div class="left-panel">
           <svg class="facets" viewBox="0 0 260 660" preserveAspectRatio="none">
             <polygon points="0,0 260,0 130,170" fill="#007A3D"/>
@@ -342,10 +345,7 @@
             <polygon points="260,260 260,660 140,470" fill="#00381A"/>
           </svg>
 
-          <div class="left-emblem-wrap">
-            <img src="{{LOGO_URI}}" alt="Arabic 360 Logo" />
-          </div>
-
+          <img class="left-calligraphy" src="{{CALLIGRAPHY_URI}}" alt="Arabic 360 Calligraphy" />
           <div class="left-level-tag">{{LEVEL_LABEL}}</div>
         </div>
 
@@ -360,6 +360,7 @@
               For the successful completion of {{LEVEL_LABEL}}<br/>
               {{COURSE_NAME}} by Arabic 360
             </div>
+            <div class="competency-line">{{COMPETENCY_STATEMENT}}</div>
             <div class="grade-row">{{GRADE_DISPLAY}}</div>
           </div>
 
@@ -399,7 +400,15 @@
       </div>
 
       <div class="card-footer">
-        <span class="udyam">UDYAM-UP-32-0124431</span>
+        <span class="udyam-wrap">
+          <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+            <rect width="18" height="4" y="0" fill="#FF9933"/>
+            <rect width="18" height="4" y="4" fill="#FFFFFF"/>
+            <rect width="18" height="4" y="8" fill="#138808"/>
+            <circle cx="9" cy="6" r="1.4" fill="none" stroke="#000080" stroke-width="0.6"/>
+          </svg>
+          <span class="udyam">UDYAM-UP-32-0124431</span>
+        </span>
         <span class="verify-note">Issued {{ISSUE_DATE}} · Verify at {{VERIFY_URL}}</span>
       </div>
     </div>
