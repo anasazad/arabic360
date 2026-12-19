@@ -103,6 +103,49 @@
       </div>
     </section>
 
+    <section id="directory-section" class="verify-card">
+      <div class="directory-header">
+        <div>
+          <h2>Issued Certificates Directory</h2>
+          <p>Search by student name or serial number, or filter by course level to view and download any certificate.</p>
+        </div>
+        <span id="dir-count" class="dir-count">0 Certificates</span>
+      </div>
+
+      <div class="directory-controls">
+        <input
+          type="search"
+          id="dir-search"
+          placeholder="Search student name or serial (e.g. Rajiya)..."
+          aria-label="Search issued certificates"
+        />
+        <select id="dir-level" aria-label="Filter by course level">
+          <option value="all">All Levels</option>
+          <option value="Basic">Basic Level</option>
+          <option value="Intermediate">Intermediate Level</option>
+          <option value="Advanced">Advanced Level</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dir-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student Name</th>
+              <th>Level</th>
+              <th>Grade</th>
+              <th>Serial Number</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="dir-tbody">
+            <tr><td colspan="6" class="dir-empty">Loading certificates…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="info-grid">
       <div class="info-box">
         <h3>Three Certified Levels</h3>

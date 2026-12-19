@@ -184,3 +184,118 @@ if (initialId) {
   serialInput.value = normalizeSerial(initialId);
   verifySerial(initialId);
 }
+
+// Public directory rendering + live search/filter
+const dirSearch = document.getElementById("dir-search");
+const dirLevel = document.getElementById("dir-level");
+const dirTbody = document.getElementById("dir-tbody");
+const dirCount = document.getElementById("dir-count");
+
+function levelBadgeClass(levelRaw) {
+  const l = String(levelRaw || "").toLowerCase();
+  if (l.includes("adv")) return "level-advanced";
+  if (l.includes("int")) return "level-intermediate";
+  return "level-basic";
+}
+
+function renderDirectory(records) {
+  if (!dirTbody) return;
+  const q = String(dirSearch ? dirSearch.value : "").trim().toLowerCase();
+  const lvl = dirLevel ? dirLevel.value : "all";
+
+  const filtered = records.filter((r) => {
+    if (String(r.status || "").toLowerCase() === "revoked") return false;
+    if (lvl !== "all" && String(r.level || "").toLowerCase() !== lvl.toLowerCase()) {
+      return false;
+    }
+    if (!q) return true;
+    return (
+      String(r.name || "").toLowerCase().includes(q) ||
+      String(r.serial || "").toLowerCase().includes(q) ||
+      String(r.grade || "").toLowerCase().includes(q)
+    );
+  });
+
+  if (dirCount) {
+    dirCount.textContent = `${filtered.length} Certificate${filtered.length === 1 ? "" : "s"}`;
+  }
+
+  if (!filtered.length) {
+    dirTbody.innerHTML = '<tr><td colspan="6" class="dir-empty">No matching certificates found.</td></tr>';
+    return;
+  }
+
+  dirTbody.innerHTML = "";
+  filtered.forEach((rec, i) => {
+    const tr = document.createElement("tr");
+
+    const tdIdx = document.createElement("td");
+    tdIdx.textContent = String(i + 1);
+
+    const tdName = document.createElement("td");
+    tdName.style.fontWeight = "600";
+    tdName.textContent = rec.name || "—";
+
+    const tdLevel = document.createElement("td");
+    const pill = document.createElement("span");
+    pill.className = `level-pill ${levelBadgeClass(rec.level)}`;
+    pill.textContent = `${rec.level || "Basic"}`;
+    tdLevel.appendChild(pill);
+
+    const tdGrade = document.createElement("td");
+    tdGrade.style.fontWeight = "700";
+    tdGrade.style.color = "var(--amber-600)";
+    tdGrade.textContent = rec.grade || "—";
+
+    const tdSerial = document.createElement("td");
+    tdSerial.className = "mono";
+    tdSerial.textContent = rec.serial || "—";
+
+    const tdActions = document.createElement("td");
+    const actions = document.createElement("div");
+    actions.className = "dir-actions";
+
+    const verifyLink = document.createElement("a");
+    verifyLink.className = "btn-mini verify";
+    verifyLink.href = `?id=${encodeURIComponent(rec.serial || "")}`;
+    verifyLink.textContent = "Verify";
+    verifyLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      const s = normalizeSerial(rec.serial);
+      serialInput.value = s;
+      const url = new URL(window.location.href);
+      url.searchParams.set("id", s);
+      window.history.replaceState({}, "", url);
+      verifySerial(s);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    actions.appendChild(verifyLink);
+
+    if (rec.pdf_url) {
+      const pdfLink = document.createElement("a");
+      pdfLink.className = "btn-mini pdf";
+      pdfLink.href = rec.pdf_url;
+      pdfLink.setAttribute("download", `${rec.serial}.pdf`);
+      pdfLink.textContent = "Download PDF";
+      actions.appendChild(pdfLink);
+    }
+
+    tdActions.appendChild(actions);
+    tr.append(tdIdx, tdName, tdLevel, tdGrade, tdSerial, tdActions);
+    dirTbody.appendChild(tr);
+  });
+}
+
+(async function initDirectory() {
+  try {
+    const records = await loadRecords();
+    renderDirectory(records);
+    if (dirSearch) dirSearch.addEventListener("input", () => renderDirectory(records));
+    if (dirLevel) dirLevel.addEventListener("change", () => renderDirectory(records));
+  } catch {
+    if (dirTbody) {
+      dirTbody.innerHTML = '<tr><td colspan="6" class="dir-empty">Could not load certificate directory.</td></tr>';
+    }
+  }
+})();

@@ -389,6 +389,150 @@ body {
   color: var(--muted);
 }
 
+/* Issued Certificates Directory */
+.directory-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.directory-header h2 {
+  font-family: 'Cinzel', Georgia, serif;
+  color: var(--emerald-900);
+  font-size: 1.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.directory-header p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.dir-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--sage-100);
+  border: 1.5px solid var(--sage-300);
+  color: var(--emerald-900);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.directory-controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.directory-controls input {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.72rem 0.95rem;
+  border: 2px solid var(--sage-300);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+.directory-controls select {
+  padding: 0.72rem 0.95rem;
+  border: 2px solid var(--sage-300);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--emerald-900);
+}
+
+.directory-controls input:focus,
+.directory-controls select:focus {
+  outline: none;
+  border-color: var(--sage-700);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.dir-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.dir-table th {
+  text-align: left;
+  padding: 0.78rem 0.9rem;
+  background: var(--sage-100);
+  color: var(--emerald-900);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.dir-table td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid #edf2ee;
+  vertical-align: middle;
+}
+
+.dir-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dir-table tr:hover td {
+  background: #fafcf9;
+}
+
+.dir-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.btn-mini {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid var(--sage-700);
+}
+
+.btn-mini.verify {
+  background: var(--peach-100);
+  color: #9e6104;
+}
+
+.btn-mini.pdf {
+  background: var(--amber-500);
+  color: #fff;
+}
+
+.btn-mini:hover {
+  filter: brightness(1.04);
+}
+
+.dir-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 1.4rem !important;
+}
+
 @media (max-width: 640px) {
   .verify-card {
     padding: 1.3rem;
