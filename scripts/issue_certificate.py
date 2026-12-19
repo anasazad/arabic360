@@ -27,6 +27,7 @@ REGISTRY_JSON = DOCS_DIR / "data" / "certificates.json"
 TEMPLATE_PATH = PROJECT_ROOT / "templates" / "certificate.html"
 LOGO_PATH = DOCS_DIR / "assets" / "arabic360-logo.jpg"
 CALLIGRAPHY_PATH = DOCS_DIR / "assets" / "arabic360-calligraphy.png"
+COFOUNDER_SIG_PATH = DOCS_DIR / "assets" / "gulnaz-signature.png"
 
 SPREADSHEET_ID = "1tvYg2t_dlcNDfvmxr69M45yqlFuKnUG7ZIE5jB0-8pM"
 CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -130,6 +131,12 @@ def calligraphy_data_uri() -> str:
     return f"data:image/png;base64,{b64}"
 
 
+def cofounder_sig_data_uri() -> str:
+    raw = COFOUNDER_SIG_PATH.read_bytes()
+    b64 = base64.b64encode(raw).decode("ascii")
+    return f"data:image/png;base64,{b64}"
+
+
 def teacher_signature_html(teacher: str) -> str:
     if teacher.strip().lower() in {"mohd anas azad", "mohammad anas azad"}:
         return ANAS_SIGNATURE_SVG
@@ -164,6 +171,7 @@ def render_certificate_pdf(
         "{{GRADE_SHORT}}": html.escape(grade_short),
         "{{TEACHER_NAME}}": html.escape(teacher),
         "{{FOUNDER_SIG_HTML}}": ANAS_SIGNATURE_SVG,
+        "{{COFOUNDER_SIG_URI}}": cofounder_sig_data_uri(),
         "{{TEACHER_SIG_HTML}}": teacher_signature_html(teacher),
         "{{ISSUE_DATE}}": html.escape(issue_date),
         "{{VERIFY_URL}}": html.escape(verify_url),
