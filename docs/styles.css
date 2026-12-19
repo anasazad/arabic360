@@ -24,11 +24,19 @@
   padding: 0;
 }
 
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--ink);
   background: var(--sand-bg);
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   line-height: 1.55;
@@ -44,7 +52,9 @@ body {
 }
 
 .container {
-  width: min(920px, 92%);
+  width: 100%;
+  max-width: 940px;
+  padding-inline: 16px;
   margin: 0 auto;
 }
 
@@ -138,6 +148,8 @@ body {
   border-radius: 20px;
   padding: 2rem;
   box-shadow: 0 10px 28px rgba(76, 111, 92, 0.12);
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .card-header h2 {
@@ -468,7 +480,10 @@ body {
 }
 
 .table-wrap {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1.5px solid var(--border);
   border-radius: 14px;
   background: #fff;
