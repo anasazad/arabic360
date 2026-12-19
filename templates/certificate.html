@@ -65,7 +65,7 @@
       background: #ffffff;
     }
 
-    /* Left emerald faceted panel with oversized cropped calligraphy watermark */
+    /* Left emerald faceted panel with crisp full Arabic 360 calligraphy emblem */
     .left-panel {
       position: relative;
       width: 72mm;
@@ -73,6 +73,11 @@
       background: linear-gradient(180deg, #004d25 0%, #005d2c 55%, #003e1d 100%);
       overflow: hidden;
       flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10mm 6mm 16mm;
     }
     .facets {
       position: absolute;
@@ -83,16 +88,35 @@
       pointer-events: none;
     }
     .left-calligraphy {
-      position: absolute;
-      top: 50%;
-      left: 4mm;
-      width: 118mm;
-      height: 118mm;
-      transform: translateY(-50%);
-      object-fit: contain;
-      opacity: 0.62;
-      pointer-events: none;
+      position: relative;
       z-index: 2;
+      width: 53mm;
+      height: auto;
+      max-height: 68mm;
+      object-fit: contain;
+      filter: drop-shadow(0 2mm 4mm rgba(0, 0, 0, 0.35));
+    }
+    .left-brand-title {
+      position: relative;
+      z-index: 2;
+      margin-top: 5mm;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15pt;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #f4df9b;
+      text-align: center;
+    }
+    .left-brand-sub {
+      position: relative;
+      z-index: 2;
+      margin-top: 1.5mm;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 7.4pt;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgba(246, 224, 155, 0.78);
+      text-align: center;
     }
     .left-level-tag {
       position: absolute;
@@ -346,6 +370,8 @@
           </svg>
 
           <img class="left-calligraphy" src="{{CALLIGRAPHY_URI}}" alt="Arabic 360 Calligraphy" />
+          <div class="left-brand-title">ARABIC 360</div>
+          <div class="left-brand-sub">Academy of Arabic</div>
           <div class="left-level-tag">{{LEVEL_LABEL}}</div>
         </div>
 
