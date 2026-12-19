@@ -72,7 +72,7 @@ async function loadRecords() {
       console.warn("Falling back to local JSON:", err);
     }
   }
-  const res = await fetch("data/certificates.json", { cache: "no-store" });
+  const res = await fetch(`data/certificates.json?t=${Date.now()}`, { cache: "no-store" });
   if (!res.ok) throw new Error("Unable to load certificate registry.");
   const payload = await res.json();
   cachedRecords = Array.isArray(payload) ? payload : payload.certificates || [];
@@ -186,6 +186,7 @@ if (initialId) {
 }
 
 // Public directory rendering + live search/filter
+const dirForm = document.getElementById("dir-form");
 const dirSearch = document.getElementById("dir-search");
 const dirLevel = document.getElementById("dir-level");
 const dirTbody = document.getElementById("dir-tbody");
@@ -290,9 +291,20 @@ function renderDirectory(records) {
 (async function initDirectory() {
   try {
     const records = await loadRecords();
-    renderDirectory(records);
-    if (dirSearch) dirSearch.addEventListener("input", () => renderDirectory(records));
-    if (dirLevel) dirLevel.addEventListener("change", () => renderDirectory(records));
+    const refresh = () => renderDirectory(records);
+    refresh();
+    if (dirForm) {
+      dirForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        refresh();
+      });
+    }
+    if (dirSearch) {
+      dirSearch.addEventListener("input", refresh);
+      dirSearch.addEventListener("keyup", refresh);
+      dirSearch.addEventListener("search", refresh);
+    }
+    if (dirLevel) dirLevel.addEventListener("change", refresh);
   } catch {
     if (dirTbody) {
       dirTbody.innerHTML = '<tr><td colspan="6" class="dir-empty">Could not load certificate directory.</td></tr>';

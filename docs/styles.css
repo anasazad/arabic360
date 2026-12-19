@@ -451,6 +451,11 @@ body {
   color: var(--emerald-900);
 }
 
+.dir-search-btn {
+  padding: 0.72rem 1.25rem;
+  border-radius: 12px;
+}
+
 .directory-controls input:focus,
 .directory-controls select:focus {
   outline: none;
